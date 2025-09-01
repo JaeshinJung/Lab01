@@ -17,6 +17,10 @@ public:
     Shape (int _vertices) {
         vertices = _vertices;
         points = new Point*[vertices+1];
+
+
+        //allocates memory so that the pointer does not point to 
+        //an unknown address.
         for(int i = 0; i <= vertices; i++)
             points[i] = new Point;
     }
@@ -26,6 +30,7 @@ public:
         //delete each object in pointer array first.
         for(int i = 0; i <= vertices; i++)
             delete points[i];
+
         // delete the pointer array
         delete[] points;
     }
@@ -38,9 +43,12 @@ public:
 
     double area () {
         int temp = 0;
-        for (int i = 0; i <= vertices; i++) {
+        // Change the i <= vertices to i < vertices.
+        // because points[i+1] goes out of bounds,
+        // causing a heap-buffer-overflow error.
+        for (int i = 0; i < vertices; i++) {
             // FIXME: there are two methods to access members of pointers
-            //        use one to ix lhs and the other to fix rhs
+            //        use one to fix lhs and the other to fix rhs
             
             // use -> to access member for lhs
             int lhs = points[i]->x * points[i+1]->y;
@@ -59,6 +67,7 @@ int main () {
     //          tri1 = (0, 0)
     //          tri2 = (1, 2)
     //          tri3 = (2, 0)
+
     Point tri1;
     Point tri2(1,2);
     Point tri3 = {2,0};
@@ -85,6 +94,11 @@ int main () {
     quad->addPoints(quadPts);
 
     // FIXME: print out area of tri and area of quad
-    cout << "Area of tri: " << tri->area() << endl;
-    cout << "Area of quad: " << quad->area() << endl;
+    cout << "Tri: " << tri->area() << endl;
+    cout << "Quad: " << quad->area() << endl;
+
+    // after print out release Memory allocation using delete.
+    // to manage memory leak.
+    delete tri;
+    delete quad;
 }
